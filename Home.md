@@ -1,0 +1,92 @@
+
+http://www.cnblogs.com/marisa/p/4141862.html
+
+QT       += core gui opengl
+
+$(EngineRoot)cocos\audio\include
+$(EngineRoot)external
+$(EngineRoot)external\chipmunk\include\chipmunk
+$(EngineRoot)extensions
+$(ProjectDir)..\..\Classes
+$(_COCOS_HEADER_WIN32_BEGIN)
+$(_COCOS_HEADER_WIN32_END)
+-
+$(EngineRoot)cocos\editor-support
+$(EngineRoot)cocos
+$(EngineRoot)cocos\platform
+$(EngineRoot)cocos\platform\desktop
+$(EngineRoot)external\glfw3\include\win32
+$(EngineRoot)external\win32-specific\gles\include\OGLES
+
+_DEBUG
+_USE_MATH_DEFINES
+GL_GLEXT_PROTOTYPES
+CC_ENABLE_CHIPMUNK_INTEGRATION=1
+COCOS2D_DEBUG=1
+_CRT_SECURE_NO_WARNINGS
+_SCL_SECURE_NO_WARNINGS
+-
+_VARIADIC_MAX=10
+_USING_V110_SDK71_
+_UNICODE
+UNICODE
+
+$(_COCOS_LIB_PATH_WIN32_BEGIN)
+$(_COCOS_LIB_PATH_WIN32_END)
+$(SolutionDir)$(Configuration).win32\
+
+
+$(_COCOS_LIB_WIN32_BEGIN)
+$(_COCOS_LIB_WIN32_END)
+opengl32.lib..
+glew32.lib
+libzlib.lib
+libpng.lib
+libjpeg.lib
+libtiff.lib
+libwebp.lib
+libiconv.lib
+glfw3.lib
+freetype250.lib
+winmm.lib
+ws2_32.lib
+libchipmunk.lib
+libbox2d.lib
+libSpine.lib
+kernel32.lib
+user32.lib..
+gdi32.lib..
+winspool.lib
+comdlg32.lib
+advapi32.lib
+shell32.lib..
+ole32.lib
+oleaut32.lib
+uuid.lib
+odbc32.lib
+odbccp32.lib
+
+
+if not exist "$(OutDir)" mkdir "$(OutDir)"
+xcopy /Y /Q "$(EngineRoot)external\websockets\prebuilt\win32\*.*" "$(OutDir)"
+
+
+http://www.qtcn.org/bbs/read-htm-tid-48984-fpage-44.html
+http://liangbing8612.blog.51cto.com/2633208/596269
+
+https://kheresy.wordpress.com/2010/09/10/%E4%B8%8D%E4%BD%BF%E7%94%A8-qmake-%E5%BB%BA%E7%BD%AE-qt-designer-%E7%94%A2%E7%94%9F%E7%9A%84%E7%A8%8B%E5%BC%8F%EF%BC%9A%E6%89%8B%E5%8B%95%E5%BB%BA%E7%BD%AE/
+
+錯誤	1146	error LNK1120: 6 個無法解析的外部符號	D:\SimpleProject34\proj.qt2\untitled\Debug.win32\\untitled.exe	untitled
+錯誤	1142	error LNK2001: 無法解析的外部符號 "public: virtual int __thiscall cocos2d::CCQApplication::qt_metacall(enum QMetaObject::Call,int,void * *)" (?qt_metacall@CCQApplication@cocos2d@@UAEHW4Call@QMetaObject@@HPAPAX@Z)	D:\SimpleProject34\proj.qt2\untitled\CCQApplication.obj	untitled
+錯誤	1145	error LNK2001: 無法解析的外部符號 "public: virtual int __thiscall cocos2d::CCQGLWidget::qt_metacall(enum QMetaObject::Call,int,void * *)" (?qt_metacall@CCQGLWidget@cocos2d@@UAEHW4Call@QMetaObject@@HPAPAX@Z)	D:\SimpleProject34\proj.qt2\untitled\CCQGLWidget.obj	untitled
+錯誤	1140	error LNK2001: 無法解析的外部符號 "public: virtual struct QMetaObject const * __thiscall cocos2d::CCQApplication::metaObject(void)const " (?metaObject@CCQApplication@cocos2d@@UBEPBUQMetaObject@@XZ)	D:\SimpleProject34\proj.qt2\untitled\CCQApplication.obj	untitled
+錯誤	1143	error LNK2001: 無法解析的外部符號 "public: virtual struct QMetaObject const * __thiscall cocos2d::CCQGLWidget::metaObject(void)const " (?metaObject@CCQGLWidget@cocos2d@@UBEPBUQMetaObject@@XZ)	D:\SimpleProject34\proj.qt2\untitled\CCQGLWidget.obj	untitled
+錯誤	1141	error LNK2001: 無法解析的外部符號 "public: virtual void * __thiscall cocos2d::CCQApplication::qt_metacast(char const *)" (?qt_metacast@CCQApplication@cocos2d@@UAEPAXPBD@Z)	D:\SimpleProject34\proj.qt2\untitled\CCQApplication.obj	untitled
+錯誤	1144	error LNK2001: 無法解析的外部符號 "public: virtual void * __thiscall cocos2d::CCQGLWidget::qt_metacast(char const *)" (?qt_metacast@CCQGLWidget@cocos2d@@UAEPAXPBD@Z)	D:\SimpleProject34\proj.qt2\untitled\CCQGLWidget.obj	untitled
+
+>moc CCQApplication.h -o moc_CCQApplication.cpp
+
+>moc CCQGLWidget.h -o moc_CCQGLWidget.cpp
+
+
+產出檔案需要添加NS_CC_BEGIN  NS_CC_END
