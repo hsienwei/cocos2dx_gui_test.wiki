@@ -1,73 +1,87 @@
-[[原]QMake 生成VS2013的工程文件](http://m.blog.csdn.net/blog/yjz1409276/40867307)    
-[cocos2dx 3.3 + QT5.3制作游戏编辑器](http://www.cnblogs.com/marisa/p/4141862.html)   
+本篇資料基本上來自以下連結:
+[cocos2dx 3.3 + QT5.3制作游戏编辑器](http://www.cnblogs.com/marisa/p/4141862.html)    
+這裡主要寫出嘗試的過程    
 
-QT       += core gui opengl
-[[提问]错误:LNK2019: 无法解析的外部符号](http://www.qtcn.org/bbs/read-htm-tid-48984-fpage-44.html)
+由於個人使用的是express版無法使用qt的工具，所以產生vc專案是使用qmake來生成    
+### 1. 先用qtCreator建立一個qt專案    
+###2. 由於專案中需要使用opengl  開啟.pro檔, 作以下修改    
 
-$(EngineRoot)cocos\audio\include    
-$(EngineRoot)external    
-$(EngineRoot)external\chipmunk\include\chipmunk    
-$(EngineRoot)extensions    
-$(ProjectDir)..\..\Classes    
-$(_COCOS_HEADER_WIN32_BEGIN)    
-$(_COCOS_HEADER_WIN32_END)    
-$(EngineRoot)cocos\editor-support    
-$(EngineRoot)cocos    
-$(EngineRoot)cocos\platform    
-$(EngineRoot)cocos\platform\desktop    
-$(EngineRoot)external\glfw3\include\win32    
-$(EngineRoot)external\win32-specific\gles\include\OGLES    
+    QT       += core gui opengl    
+
+參考:[[提问]错误:LNK2019: 无法解析的外部符号](http://www.qtcn.org/bbs/read-htm-tid-48984-fpage-44.html)   
+###3. 再用以下指令建立vc專案    
+
+    qmake -r -spec win32-msvc2013 -tp vc    
+
+參考:[[原]QMake 生成VS2013的工程文件](http://m.blog.csdn.net/blog/yjz1409276/40867307)    
+  
+###4. 參考cocos2d-x專案屬性###
+這裡基本上同[cocos2dx 3.3 + QT5.3制作游戏编辑器](http://www.cnblogs.com/marisa/p/4141862.html)的部分實作即可
+
+    $(EngineRoot)cocos\audio\include    
+    $(EngineRoot)external    
+    $(EngineRoot)external\chipmunk\include\chipmunk    
+    $(EngineRoot)extensions    
+    $(ProjectDir)..\..\Classes    
+    $(_COCOS_HEADER_WIN32_BEGIN)    
+    $(_COCOS_HEADER_WIN32_END)    
+    $(EngineRoot)cocos\editor-support    
+    $(EngineRoot)cocos    
+    $(EngineRoot)cocos\platform    
+    $(EngineRoot)cocos\platform\desktop    
+    $(EngineRoot)external\glfw3\include\win32    
+    $(EngineRoot)external\win32-specific\gles\include\OGLES    
     
-_DEBUG    
-_USE_MATH_DEFINES    
-GL_GLEXT_PROTOTYPES    
-CC_ENABLE_CHIPMUNK_INTEGRATION=1    
-COCOS2D_DEBUG=1    
-_CRT_SECURE_NO_WARNINGS    
-_SCL_SECURE_NO_WARNINGS    
-_VARIADIC_MAX=10    
-_USING_V110_SDK71_    
-_UNICODE    
-UNICODE    
+    _DEBUG    
+    _USE_MATH_DEFINES    
+    GL_GLEXT_PROTOTYPES    
+    CC_ENABLE_CHIPMUNK_INTEGRATION=1    
+    COCOS2D_DEBUG=1    
+    _CRT_SECURE_NO_WARNINGS    
+    _SCL_SECURE_NO_WARNINGS    
+    _VARIADIC_MAX=10    
+    _USING_V110_SDK71_    
+    _UNICODE    
+    UNICODE    
     
-$(_COCOS_LIB_PATH_WIN32_BEGIN)    
-$(_COCOS_LIB_PATH_WIN32_END)    
-$(SolutionDir)$(Configuration).win32\    
+    $(_COCOS_LIB_PATH_WIN32_BEGIN)    
+    $(_COCOS_LIB_PATH_WIN32_END)    
+    $(SolutionDir)$(Configuration).win32\    
     
     
-$(_COCOS_LIB_WIN32_BEGIN)    
-$(_COCOS_LIB_WIN32_END)    
-opengl32.lib..    
-glew32.lib    
-libzlib.lib    
-libpng.lib    
-libjpeg.lib    
-libtiff.lib    
-libwebp.lib    
-libiconv.lib    
-glfw3.lib    
-freetype250.lib    
-winmm.lib    
-ws2_32.lib    
-libchipmunk.lib    
-libbox2d.lib    
-libSpine.lib    
-kernel32.lib    
-user32.lib..    
-gdi32.lib..    
-winspool.lib    
-comdlg32.lib    
-advapi32.lib    
-shell32.lib..    
-ole32.lib    
-oleaut32.lib    
-uuid.lib    
-odbc32.lib    
-odbccp32.lib    
+    $(_COCOS_LIB_WIN32_BEGIN)    
+    $(_COCOS_LIB_WIN32_END)    
+    opengl32.lib..    
+    glew32.lib    
+    libzlib.lib    
+    libpng.lib    
+    libjpeg.lib    
+    libtiff.lib    
+    libwebp.lib    
+    libiconv.lib    
+    glfw3.lib    
+    freetype250.lib    
+    winmm.lib    
+    ws2_32.lib    
+    libchipmunk.lib    
+    libbox2d.lib    
+    libSpine.lib    
+    kernel32.lib    
+    user32.lib..    
+    gdi32.lib..    
+    winspool.lib    
+    comdlg32.lib    
+    advapi32.lib    
+    shell32.lib..    
+    ole32.lib    
+    oleaut32.lib    
+    uuid.lib    
+    odbc32.lib    
+    odbccp32.lib    
 
 
-if not exist "$(OutDir)" mkdir "$(OutDir)"    
-xcopy /Y /Q "$(EngineRoot)external\websockets\prebuilt\win32\*.*" "$(OutDir)"    
+    if not exist "$(OutDir)" mkdir "$(OutDir)"    
+    xcopy /Y /Q "$(EngineRoot)external\websockets\prebuilt\win32\*.*" "$(OutDir)"    
 
 
     
@@ -83,8 +97,8 @@ xcopy /Y /Q "$(EngineRoot)external\websockets\prebuilt\win32\*.*" "$(OutDir)"
 錯誤	1141	error LNK2001: 無法解析的外部符號 "public: virtual void * __thiscall cocos2d::CCQApplication::qt_metacast(char const *)" (?qt_metacast@CCQApplication@cocos2d@@UAEPAXPBD@Z)	D:\SimpleProject34\proj.qt2\untitled\CCQApplication.obj	untitled
 錯誤	1144	error LNK2001: 無法解析的外部符號 "public: virtual void * __thiscall cocos2d::CCQGLWidget::qt_metacast(char const *)" (?qt_metacast@CCQGLWidget@cocos2d@@UAEPAXPBD@Z)	D:\SimpleProject34\proj.qt2\untitled\CCQGLWidget.obj	untitled
 
-moc CCQApplication.h -o moc_CCQApplication.cpp
-moc CCQGLWidget.h -o moc_CCQGLWidget.cpp
+> moc CCQApplication.h -o moc_CCQApplication.cpp
+> moc CCQGLWidget.h -o moc_CCQGLWidget.cpp
 
 
 產出檔案需要添加NS_CC_BEGIN  NS_CC_END
