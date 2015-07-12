@@ -105,9 +105,9 @@
 
 log當機問題    
 塞個假的給他    
-> HWND CCQGLView::getWin32Window()
-> {
->   	static HWND dummyHWND = ::CreateWindowA("STATIC", "dummy", WS_DISABLED, 0, 0, 100, 100, NULL, NULL, NULL, NULL);
->   	::SetWindowTextA(dummyHWND, "Dummy Window!");
->   	return dummyHWND;
->   }
+> HWND CCQGLView::getWin32Window()    
+> {    
+> 	static HWND dummyHWND = ::CreateWindowA("STATIC", "dummy", WS_DISABLED, 0, 0, 100, 100, NULL, NULL, NULL, NULL);    
+> 	::SetWindowTextA(dummyHWND, "Dummy Window!");    
+> 	return dummyHWND;    
+> }       
