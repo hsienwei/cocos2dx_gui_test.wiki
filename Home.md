@@ -103,7 +103,7 @@
 產出檔案需要添加NS_CC_BEGIN  NS_CC_END
 
 ---
-log當機問題    
+###6. log當機問題    
 塞個假的給他    
 > HWND CCQGLView::getWin32Window()    
 > {    
@@ -113,6 +113,7 @@ log當機問題
 > }     
     
 ---
+###7.
 0xC0000005: Access violation reading location    
 http://mfctips.com/2012/10/29/cfiledialogdomodal-causes-access-violation/    
 https://support.microsoft.com/en-us/kb/2718841    
