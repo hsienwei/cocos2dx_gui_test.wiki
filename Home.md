@@ -97,12 +97,12 @@
 錯誤	1141	error LNK2001: 無法解析的外部符號 "public: virtual void * __thiscall cocos2d::CCQApplication::qt_metacast(char const *)" (?qt_metacast@CCQApplication@cocos2d@@UAEPAXPBD@Z)	D:\SimpleProject34\proj.qt2\untitled\CCQApplication.obj	untitled
 錯誤	1144	error LNK2001: 無法解析的外部符號 "public: virtual void * __thiscall cocos2d::CCQGLWidget::qt_metacast(char const *)" (?qt_metacast@CCQGLWidget@cocos2d@@UAEPAXPBD@Z)	D:\SimpleProject34\proj.qt2\untitled\CCQGLWidget.obj	untitled
 
-> moc CCQApplication.h -o moc_CCQApplication.cpp
-> moc CCQGLWidget.h -o moc_CCQGLWidget.cpp
-
+> moc CCQApplication.h -o moc_CCQApplication.cpp    
+> moc CCQGLWidget.h -o moc_CCQGLWidget.cpp    
 
 產出檔案需要添加NS_CC_BEGIN  NS_CC_END
 
+---
 log當機問題    
 塞個假的給他    
 > HWND CCQGLView::getWin32Window()    
@@ -110,4 +110,10 @@ log當機問題
 > 	static HWND dummyHWND = ::CreateWindowA("STATIC", "dummy", WS_DISABLED, 0, 0, 100, 100, NULL, NULL, NULL, NULL);    
 > 	::SetWindowTextA(dummyHWND, "Dummy Window!");    
 > 	return dummyHWND;    
-> }       
+> }     
+    
+---
+0xC0000005: Access violation reading location    
+http://mfctips.com/2012/10/29/cfiledialogdomodal-causes-access-violation/    
+https://support.microsoft.com/en-us/kb/2718841    
+修正檔
